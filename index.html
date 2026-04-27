@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Strategy for Ocean Spray Cranberry Juice — Suraj Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf7f2;
+  --bg-warm: #ece8e0;
+  --bg-card: #ffffff;
+  --ink: #0a0e16;
+  --ink-soft: #2e3849;
+  --ink-faint: #7a8194;
+  --rule: #d4d0c8;
+  --accent: #0f2942;
+  --accent-soft: #4a6f94;
+  --accent-bg: rgba(15, 41, 66, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  font-feature-settings: 'ss01', 'ss02';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle paper texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(15, 41, 66, 0.015) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(15, 41, 66, 0.02) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.container-wide {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-variation-settings: 'opsz' 96, 'SOFT' 30;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.6em;
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-variation-settings: 'opsz' 30, 'SOFT' 20;
+  font-weight: 600;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2em;
+}
+
+p { margin-bottom: 1.2em; }
+
+p + p { margin-top: -0.4em; }
+
+/* HEADER */
+header {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+header h1 {
+  margin-bottom: 28px;
+  max-width: 14ch;
+}
+
+.deck {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+  max-width: 60ch;
+  line-height: 1.5;
+  font-family: 'Fraunces', serif;
+  font-variation-settings: 'opsz' 30, 'SOFT' 100;
+  font-style: italic;
+}
+
+/* META GRID */
+.meta-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.meta-item h4 {
+  margin-bottom: 6px;
+}
+
+.meta-item p {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+/* SECTIONS */
+section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+section:last-of-type { border-bottom: none; }
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* PULL QUOTE */
+.pullquote {
+  margin: 48px -32px;
+  padding: 48px 60px;
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 60, 'SOFT' 100;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.pullquote::before {
+  content: '"';
+  font-size: 4rem;
+  color: var(--accent);
+  line-height: 0;
+  vertical-align: -0.4em;
+  margin-right: 4px;
+  font-style: normal;
+}
+
+/* APPROACH PHASES */
+.phase {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.phase:last-child { border-bottom: none; }
+
+.phase-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  font-style: italic;
+}
+
+.phase-content h3 {
+  margin-bottom: 8px;
+}
+
+.phase-content p {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  margin-bottom: 0;
+}
+
+/* INSIGHTS */
+.insights {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.insight {
+  padding: 28px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.insight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.insight-stat {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 12px;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  letter-spacing: -0.03em;
+  display: inline-block;
+}
+
+.insight h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.insight p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+  line-height: 1.55;
+}
+
+/* RECOMMENDATIONS */
+.rec-block {
+  margin-top: 40px;
+  padding: 36px 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  position: relative;
+}
+
+.rec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.rec-block h3 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.rec-list {
+  list-style: none;
+  padding: 0;
+}
+
+.rec-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  font-size: 0.96rem;
+  align-items: start;
+}
+
+.rec-list li:last-child { border-bottom: none; }
+
+.rec-list dt {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.rec-list dd {
+  color: var(--ink-soft);
+}
+
+/* TABLE */
+.occ-table-wrap {
+  margin: 32px 0;
+  overflow-x: auto;
+}
+
+.occ-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.occ-table thead th {
+  text-align: left;
+  padding: 14px 18px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.occ-table tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  vertical-align: top;
+}
+
+.occ-table tbody tr:last-child td { border-bottom: none; }
+
+.occ-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.occ-table tbody td:nth-child(3) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+/* PILLARS */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  margin-top: 32px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.pillar {
+  padding: 28px 24px;
+  background: var(--bg-card);
+}
+
+.pillar-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.pillar h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-variation-settings: 'opsz' 30, 'SOFT' 30;
+}
+
+.pillar p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* VALIDATION */
+.validation {
+  background: var(--bg-warm);
+  margin: 40px -32px 0;
+  padding: 48px 32px;
+  border-radius: 2px;
+}
+
+.validation h4 { margin-bottom: 20px; }
+
+.val-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.val-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+.val-item h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.val-item p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+.val-caveat {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.skill-tag {
+  padding: 8px 16px;
+  border: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  border-radius: 100px;
+  background: var(--bg-card);
+}
+
+/* FOOTER */
+footer {
+  padding: 48px 0 80px;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+}
+
+footer p {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.signoff {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-top: 16px !important;
+}
+
+/* PROSE STYLES */
+.prose ul {
+  margin: 16px 0 24px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose ul li {
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+}
+
+.prose ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 16px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.prose em {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-variation-settings: 'opsz' 30, 'SOFT' 100;
+}
+
+/* ABOUT THIS PROJECT — intro page */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  margin-top: 32px;
+}
+
+.about-block {
+  padding: 28px 32px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  position: relative;
+}
+
+.about-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.about-block h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  font-variation-settings: 'opsz' 60, 'SOFT' 30;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.about-block p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  line-height: 1.65;
+}
+
+.about-block p:last-child { margin-bottom: 0; }
+
+.about-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.about-block ul li {
+  padding: 8px 0 8px 24px;
+  position: relative;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-block ul li:last-child { border-bottom: none; }
+
+.about-block ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.about-block strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.credentials-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 32px;
+}
+
+.credential {
+  background: var(--bg-card);
+  padding: 22px 24px;
+}
+
+.credential-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.credential-value {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+  font-variation-settings: 'opsz' 30, 'SOFT' 30;
+  letter-spacing: -0.01em;
+}
+
+.credential-meta {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+/* DATA VISUALISATIONS */
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.viz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  padding: 28px 28px 24px;
+}
+
+.viz-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.viz-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.25;
+  font-variation-settings: 'opsz' 30, 'SOFT' 30;
+  letter-spacing: -0.015em;
+}
+
+.viz-subtitle {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.viz-takeaway {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.viz-takeaway strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Horizontal grouped bars */
+.viz-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viz-bar-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.viz-bar-label {
+  font-size: 0.84rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.viz-bar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.viz-bar-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+}
+
+.viz-bar-cat {
+  width: 56px;
+  color: var(--ink-faint);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.viz-bar-track {
+  flex: 1;
+  height: 14px;
+  background: var(--bg-warm);
+  position: relative;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.viz-bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: width 0.6s ease;
+}
+
+.viz-bar-fill.primary { background: var(--accent); }
+.viz-bar-fill.secondary { background: var(--accent-soft); }
+.viz-bar-fill.muted { background: var(--ink-faint); }
+
+.viz-legend {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 16px;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.viz-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viz-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  display: inline-block;
+}
+.viz-legend-swatch.primary { background: var(--accent); }
+.viz-legend-swatch.secondary { background: var(--accent-soft); }
+.viz-legend-swatch.muted { background: var(--ink-faint); }
+
+/* Vertical bar chart */
+.viz-vbar-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 180px;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 4px 0 32px;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.viz-vbar-yaxis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-right: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+.viz-vbar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+  min-width: 12px;
+}
+
+.viz-vbar {
+  width: 100%;
+  background: var(--accent);
+  position: relative;
+  transition: height 0.6s ease;
+  min-height: 1px;
+}
+
+.viz-vbar.muted { background: var(--ink-faint); opacity: 0.45; }
+.viz-vbar.highlight { background: var(--accent); }
+.viz-vbar.dim { background: var(--ink-soft); opacity: 0.3; }
+
+.viz-vbar-value {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.viz-vbar-xaxis {
+  display: flex;
+  padding: 8px 4px 0 32px;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+.viz-vbar-xlabel {
+  flex: 1;
+  text-align: center;
+  min-width: 12px;
+}
+
+/* Side-by-side bars (for gender split) */
+.viz-pair-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.viz-pair-bars {
+  display: flex;
+  height: 28px;
+  background: var(--bg-warm);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.viz-pair-male {
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: white;
+  transition: width 0.6s ease;
+  border-right: 1px solid var(--bg-card);
+}
+
+.viz-pair-female {
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: white;
+  transition: width 0.6s ease;
+}
+
+/* DATA FOUNDATION */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 40px;
+}
+
+.data-source {
+  background: var(--bg-card);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.ds-source {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 30, 'SOFT' 30;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.ds-sample {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.92rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.ds-detail {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-top: auto;
+}
+
+/* MARKET STATS */
+.market-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 24px;
+}
+
+.market-stat {
+  background: var(--bg-card);
+  padding: 32px 28px;
+}
+
+.market-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.market-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.market-sub {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* HEADROOM VIZ */
+.headroom-viz {
+  margin-top: 24px;
+  padding: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+}
+
+.headroom-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.headroom-bar {
+  display: flex;
+  height: 64px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.headroom-current {
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  position: relative;
+  min-width: 90px;
+}
+
+.headroom-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  background: linear-gradient(90deg, var(--accent-bg) 0%, var(--bg-warm) 100%);
+}
+
+.headroom-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 500;
+}
+
+.headroom-pct-empty {
+  color: var(--ink-soft);
+}
+
+.headroom-caption {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/* PRESS */
+.press-list {
+  margin-top: 32px;
+}
+
+.press-item {
+  display: block;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  transition: padding 0.15s ease, background 0.15s ease;
+}
+
+.press-item:hover {
+  background: var(--accent-bg);
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.press-source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.press-headline {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+  font-variation-settings: 'opsz' 30, 'SOFT' 30;
+}
+
+.press-meta {
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+}
+
+/* SWOT */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 24px;
+}
+
+.swot-cell {
+  background: var(--bg-card);
+  padding: 28px 26px;
+  position: relative;
+}
+
+.swot-cell.positive { border-left: 3px solid var(--accent); }
+.swot-cell.negative { border-left: 3px solid var(--ink-faint); }
+
+.swot-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.swot-cell.negative .swot-label { color: var(--ink-faint); }
+
+.swot-cell ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.swot-cell li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  padding: 8px 0 8px 16px;
+  position: relative;
+}
+
+.swot-cell li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* YOUNGER VS OLDER */
+.yo-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  margin-top: 24px;
+}
+
+.yo-grid > div {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.yo-grid > div:nth-last-child(-n+3) { border-bottom: none; }
+
+.yo-header {
+  background: var(--bg-warm) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 2px solid var(--accent) !important;
+}
+
+.yo-dim {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border-right: 1px solid var(--rule);
+}
+
+.yo-younger {
+  border-right: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.yo-older { color: var(--ink-soft); }
+
+.yo-strong { color: var(--accent); font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .container, .container-wide { padding: 0 24px; }
+  header { padding: 60px 0 48px; }
+  section { padding: 56px 0; }
+  .pullquote {
+    margin-left: -24px;
+    margin-right: -24px;
+    padding: 32px 28px;
+  }
+  .phase { grid-template-columns: 50px 1fr; gap: 20px; }
+  .phase-num { font-size: 1.8rem; }
+  .rec-block { padding: 28px 24px; }
+  .rec-list li { grid-template-columns: 1fr; gap: 4px; }
+  .validation { margin-left: -24px; margin-right: -24px; padding: 32px 24px; }
+  .data-grid { grid-template-columns: 1fr; }
+  .market-stats { grid-template-columns: 1fr; }
+  .market-num { font-size: 2.2rem; }
+  .headroom-viz { padding: 24px; }
+  .headroom-bar { height: 52px; }
+  .swot-grid { grid-template-columns: 1fr; }
+  .yo-grid { grid-template-columns: 1fr; }
+  .yo-grid > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--rule);
+  }
+  .yo-grid > div:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
+  .yo-grid > div:last-child { border-bottom: none; }
+  .viz-grid { grid-template-columns: 1fr; }
+  .viz-card { padding: 22px 20px; }
+  .viz-vbar-chart { height: 140px; }
+  .about-block { padding: 22px 20px; }
+  .credentials-row { grid-template-columns: 1fr; }
+}
+
+/* PRINT — optimised for A4 PDF output */
+@media print {
+  body {
+    background: white;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  body::before { display: none; }
+  .container, .container-wide {
+    max-width: 100%;
+    padding: 0;
+  }
+  header { padding: 0 0 18pt 0; border-bottom: 1px solid var(--rule); page-break-after: always; }
+  section { padding: 18pt 0 14pt; border-bottom: 1px solid var(--rule); page-break-inside: auto; }
+  section:last-of-type { border-bottom: none; }
+
+  h1 { font-size: 30pt; line-height: 1.05; }
+  h2 { font-size: 17pt; line-height: 1.15; margin-bottom: 10pt; }
+  h3 { font-size: 11pt; }
+  .deck { font-size: 11pt; }
+
+  .section-num { font-size: 8pt; margin-bottom: 8pt; }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 14pt; }
+
+  /* Force grid columns to render correctly in print */
+  .meta-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 16pt 24pt; margin-top: 28pt; padding-top: 18pt; }
+  .meta-item p { font-size: 9pt; }
+  .meta-item h4 { font-size: 7pt; margin-bottom: 4pt; }
+
+  .data-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .data-source { padding: 14pt 16pt; }
+  .ds-source { font-size: 11pt; }
+  .ds-sample { font-size: 9pt; margin-bottom: 8pt; }
+  .ds-detail { font-size: 8.5pt; }
+  .ds-label { font-size: 7pt; margin-bottom: 6pt; }
+
+  .market-stats { grid-template-columns: repeat(3, 1fr) !important; }
+  .market-stat { padding: 16pt 18pt; }
+  .market-num { font-size: 24pt; margin-bottom: 8pt; }
+  .market-label { font-size: 9.5pt; }
+  .market-sub { font-size: 8pt; }
+
+  .credentials-row { grid-template-columns: repeat(2, 1fr) !important; }
+  .credential { padding: 14pt 16pt; }
+  .credential-value { font-size: 10pt; }
+  .credential-meta { font-size: 8pt; }
+
+  .swot-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .yo-grid { grid-template-columns: 110pt 1fr 1fr !important; }
+
+  .insights { gap: 14pt; }
+  .insight { padding: 14pt 18pt; }
+  .insight-stat { font-size: 22pt; margin-bottom: 8pt; }
+  .insight h3 { font-size: 10pt; margin-bottom: 6pt; }
+  .insight p { font-size: 9pt; line-height: 1.5; }
+
+  .rec-block { padding: 18pt 20pt; margin-top: 16pt; }
+  .rec-list li { padding: 8pt 0; font-size: 9pt; }
+  .rec-list dt { font-size: 8pt; }
+
+  .pillars { grid-template-columns: repeat(4, 1fr) !important; }
+  .pillar { padding: 14pt 14pt; }
+  .pillar h3 { font-size: 10pt; }
+  .pillar p { font-size: 8.5pt; }
+
+  .occ-table { font-size: 8.5pt; }
+  .occ-table thead th { padding: 8pt 10pt; font-size: 7pt; }
+  .occ-table tbody td { padding: 9pt 10pt; }
+
+  .pullquote {
+    margin: 12pt 0;
+    padding: 14pt 18pt;
+    font-size: 12pt;
+    line-height: 1.3;
+  }
+
+  .phase { padding: 16pt 0; gap: 18pt; grid-template-columns: 50pt 1fr; }
+  .phase-num { font-size: 24pt; }
+  .phase-content h3 { font-size: 11pt; margin-bottom: 4pt; }
+  .phase-content p { font-size: 9pt; }
+
+  .viz-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14pt; }
+  .viz-card { padding: 14pt 16pt; }
+  .viz-title { font-size: 10pt; margin-bottom: 2pt; }
+  .viz-subtitle { font-size: 8pt; margin-bottom: 12pt; }
+  .viz-eyebrow { font-size: 6.5pt; margin-bottom: 6pt; }
+  .viz-bar-row { grid-template-columns: 60pt 1fr; gap: 8pt; }
+  .viz-bar-label { font-size: 8pt; }
+  .viz-bar-cat { font-size: 6.5pt; width: 38pt; }
+  .viz-bar-track { height: 11pt; }
+  .viz-bar-fill { font-size: 6.5pt; }
+  .viz-takeaway { font-size: 7.5pt; padding-top: 10pt; margin-top: 10pt; }
+  .viz-legend { font-size: 7pt; margin-bottom: 10pt; }
+
+  .about-grid { gap: 16pt; margin-top: 18pt; }
+  .about-block { padding: 16pt 18pt; }
+  .about-block h3 { font-size: 11pt; margin-bottom: 10pt; }
+  .about-block p { font-size: 9pt; margin-bottom: 8pt; }
+  .about-block ul li { font-size: 8.5pt; padding: 6pt 0 6pt 20pt; }
+  .about-eyebrow { font-size: 7pt; margin-bottom: 8pt; }
+
+  .headroom-viz { padding: 18pt 20pt; }
+  .headroom-bar { height: 36pt; }
+  .headroom-pct { font-size: 8pt; }
+  .headroom-caption { font-size: 8.5pt; }
+  .headroom-label { font-size: 9pt; margin-bottom: 12pt; }
+
+  .validation { padding: 18pt 20pt; }
+  .val-item h3 { font-size: 9.5pt; }
+  .val-item p { font-size: 9pt; }
+
+  .skills { gap: 6pt; }
+  .skill-tag { padding: 5pt 10pt; font-size: 8pt; }
+
+  .press-item { padding: 10pt 0; }
+  .press-source { font-size: 7pt; margin-bottom: 4pt; }
+  .press-headline { font-size: 10pt; }
+  .press-meta { font-size: 8pt; }
+
+  /* Page-break rules */
+  .insight, .rec-block, .swot-cell, .market-stat, .data-source, .pillar,
+  .viz-card, .credential, .about-block, .headroom-viz, .validation, .pullquote,
+  .phase {
+    page-break-inside: avoid;
+  }
+
+  footer { padding: 14pt 0; border-top: 1px solid var(--rule); }
+  footer p { font-size: 8.5pt; }
+  .signoff { font-size: 9.5pt !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="eyebrow">Strategy Consultancy Project · 2025</div>
+    <h1>Growth Strategy for Ocean Spray Cranberry Juice (EMEA)</h1>
+    <p class="deck">An independent strategic analysis of trial, penetration, and channel-occasion opportunity for Ocean Spray's EMEA cranberry juice portfolio — engaged directly by the Head of Insight &amp; Strategy and Head of Marketing.</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <h4>Client</h4>
+        <p>Ocean Spray<br>EMEA Division</p>
+      </div>
+      <div class="meta-item">
+        <h4>Engagement</h4>
+        <p>Sponsored MSc<br>Consultancy Project</p>
+      </div>
+      <div class="meta-item">
+        <h4>Institution</h4>
+        <p>University of Bath<br>School of Management</p>
+      </div>
+      <div class="meta-item">
+        <h4>Duration</h4>
+        <p>4 months<br>Jun – Sep 2025</p>
+      </div>
+      <div class="meta-item">
+        <h4>Role</h4>
+        <p>Project Lead<br>5-person team</p>
+      </div>
+      <div class="meta-item">
+        <h4>Stakeholders</h4>
+        <p>Head of Insight &amp; Strategy EMEA<br>Head of Marketing EMEA</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT THIS PROJECT -->
+<section>
+  <div class="container">
+    <span class="section-num">01 — About this project</span>
+    <h2>What I did, how I did it, and what I brought to the brief.</h2>
+    <div class="prose">
+      <p>This case study documents a four-month strategic consultancy engagement with Ocean Spray's EMEA leadership team, sponsored through the University of Bath MSc consultancy programme. The page below sets out my role, the methodology I applied, and the prior experience I drew on — so the work that follows can be read in context.</p>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-block">
+        <div class="about-eyebrow">What I did</div>
+        <h3>Project lead on a 5-person team, owning methodology and recommendation framing.</h3>
+        <p>The engagement asked one strategic question: who is the right consumer to drive trial and grow penetration for Ocean Spray Cranberry Juice in EMEA — and through which occasions, channels, and formats?</p>
+        <p>Across the four-month engagement I owned:</p>
+        <ul>
+          <li>End-to-end project structure — from interpretation of the brief to final stakeholder delivery</li>
+          <li>Methodology design — how we triangulated syndicated, public, and internal data into a single strategic narrative</li>
+          <li>Data analysis — interrogating Mintel, Statista, NHS, Circana, and Ocean Spray internal datasets to surface the male-audience and 45+ headroom insights</li>
+          <li>Recommendation framing — translating analytical findings into the Build-the-Core / Portfolio-Expansion strategic frame</li>
+          <li>Stakeholder management — direct engagement with the Head of Insight &amp; Strategy EMEA and Head of Marketing EMEA</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <div class="about-eyebrow">How I did it</div>
+        <h3>A four-phase methodology, anchored in three frameworks and seven independent data sources.</h3>
+        <p>The work was structured into four sequential phases — market landscape, consumer deep-dive, gap analysis, and OBPPC occasion mapping — with each phase pressure-testing the conclusions of the last.</p>
+        <p>Three frameworks anchored the analysis:</p>
+        <ul>
+          <li><strong>OBPPC</strong> (Occasion–Brand–Pack–Price–Channel) — Ocean Spray's own commercial planning framework, applied to map format and channel gaps</li>
+          <li><strong>SWOT</strong> — to articulate where the brand's heritage strengths created right-to-win against current weaknesses</li>
+          <li><strong>Younger vs Older trade-off matrix</strong> — a structured five-dimension comparison built specifically to pressure-test the "go younger" conventional wisdom</li>
+        </ul>
+        <p>Tooling: advanced Excel for data triangulation; PowerPoint for executive deliverables; structured competitor pack-and-price audits across 9 brands.</p>
+      </div>
+
+      <div class="about-block">
+        <div class="about-eyebrow">What I brought</div>
+        <h3>A marketing operator's lens applied to a strategy brief.</h3>
+        <p>I came to this engagement with a hybrid background — operational marketing experience grounded in performance data, a quantitative engineering foundation, and CIM and CMI Level 7 strategic credentials. That combination shaped how I approached the brief.</p>
+        <p>Specifically:</p>
+        <ul>
+          <li><strong>Email and digital campaign analytics</strong> from my Marketing Executive role at ShapeNprint — A/B testing, lead-quality optimisation, and engagement analysis informed how I read consumer behaviour data</li>
+          <li><strong>Quantitative rigour</strong> from a B.Tech in Mechanical Engineering — comfort with structured data, statistical interpretation, and pattern recognition across messy datasets</li>
+          <li><strong>Strategic management training</strong> via CMI Level 7 (Strategic Management &amp; Leadership Practice) and CIM Affiliate Professional — frameworks for translating consumer insight into commercial decisions</li>
+          <li><strong>MSc Innovation &amp; Technology Management</strong> at Bath — sustainable business strategy, technology commercialisation, and stakeholder management as the academic spine of the engagement</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top: 56px; margin-bottom: 16px; font-family: 'Fraunces', serif; font-size: 1.4rem; font-variation-settings: 'opsz' 60, 'SOFT' 30; letter-spacing: -0.015em;">Credentials brought to the brief</h3>
+    <div class="credentials-row">
+      <div class="credential">
+        <div class="credential-label">Postgraduate</div>
+        <div class="credential-value">MSc Innovation &amp; Technology Management</div>
+        <div class="credential-meta">University of Bath · Merit · 2024–25</div>
+      </div>
+      <div class="credential">
+        <div class="credential-label">Strategic Management</div>
+        <div class="credential-value">CMI Level 7 Postgraduate Certificate</div>
+        <div class="credential-meta">Strategic Management &amp; Leadership Practice</div>
+      </div>
+      <div class="credential">
+        <div class="credential-label">Marketing</div>
+        <div class="credential-value">CIM Affiliate Professional</div>
+        <div class="credential-meta">Chartered Institute of Marketing</div>
+      </div>
+      <div class="credential">
+        <div class="credential-label">Business Analysis</div>
+        <div class="credential-value">IIBA Foundations</div>
+        <div class="credential-meta">International Institute of Business Analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE BRIEF -->
+<section>
+  <div class="container">
+    <span class="section-num">02 — The Brief</span>
+    <h2>A category in stagnation, a brand in search of a growth path.</h2>
+    <div class="prose">
+      <p>Ocean Spray's cranberry juice portfolio has strong heritage and brand trust but flat penetration in EMEA. The UK juice category is stagnating, the brand over-relies on the Classic SKU, and presence in growth demographics is weak. EMEA leadership engaged us to answer one strategic question:</p>
+    </div>
+
+    <div class="pullquote">
+      Who is the right consumer to drive trial and grow penetration of Ocean Spray Cranberry Juice — and through which occasions, channels, and formats?
+    </div>
+
+    <div class="prose">
+      <p>Specifically: should Ocean Spray push younger (where the brand under-indexes) or double down on older consumers (where it has more right to win), and how should pack, format, pricing, and communication adapt to drive first-time trial?</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section>
+  <div class="container">
+    <span class="section-num">03 — Approach</span>
+    <h2>A four-phase methodology, from category landscape to actionable architecture.</h2>
+
+    <div style="margin-top: 40px;">
+      <div class="phase">
+        <div class="phase-num">i</div>
+        <div class="phase-content">
+          <h3>Market &amp; category landscape</h3>
+          <p>Sized the UK juice category (£6.1bn), mapped near-term and long-term growth dynamics using Circana and Mintel data, and identified that the under-35 demographic is shrinking as the population ages — making the "go younger" conventional wisdom worth challenging.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">ii</div>
+        <div class="phase-content">
+          <h3>Consumer &amp; demographic deep-dive</h3>
+          <p>Analysed Statista Consumer Insights Global (n=259 brand enthusiasts, n=1,141 juice consumers), Mintel behavioural data (n=2,000 UK adults), and Ocean Spray internal household penetration data. Built a structured Younger (16–45) vs Older (45+) trade-off across health consciousness, demographics, brand loyalty, price sensitivity, and competitive intensity.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">iii</div>
+        <div class="phase-content">
+          <h3>Gap analysis on current targeting</h3>
+          <p>Triangulated brand communication (skewed female), sales data (men dominate NAS, Pink, and Blends purchases), and NHS UTI hospital admission data (men aged 60–80 at equal risk to women) to surface a clear underserved segment: men in the 45+ cohort.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">iv</div>
+        <div class="phase-content">
+          <h3>OBPPC framework &amp; occasion mapping</h3>
+          <p>Applied Ocean Spray's OBPPC methodology (Occasion–Brand–Pack–Price–Channel) to map the daily drinking landscape, identify high-traffic occasions where the brand was absent, and benchmark competitor pack and price architecture (Coca-Cola, Innocent, Tropicana, Naked, private label) to surface format gaps.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--ink-faint);">
+      <strong style="color: var(--ink-soft);">Sources used:</strong> Mintel (April 2025) · Circana · Statista Consumer Insights Global (Oct 2024) · MMR Research "Growth Spaces — What Health Means Now" · NHS UTI admissions data 2023–24 · Ocean Spray internal household data (52we Oct 24) · competitor pack and price audit.
+    </div>
+  </div>
+</section>
+
+<!-- DATA FOUNDATION -->
+<section>
+  <div class="container">
+    <span class="section-num">04 — Data Foundation</span>
+    <h2>The research base behind every recommendation.</h2>
+    <div class="prose">
+      <p>The strategic conclusions in this case study rest on a triangulated evidence base — primary syndicated consumer research, household sales and penetration data, public health statistics, and a structured competitor pack-and-price audit. Below is the foundation that informed every insight.</p>
+    </div>
+
+    <div class="data-grid">
+      <div class="data-source">
+        <div class="ds-label">Consumer Behaviour</div>
+        <div class="ds-source">Mintel</div>
+        <div class="ds-sample">n = 2,000</div>
+        <div class="ds-detail">UK adults 16+ · April 2025 · usage and attitudes for fruit juice, juice drinks &amp; smoothies</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Brand Affinity</div>
+        <div class="ds-source">Statista CIG</div>
+        <div class="ds-sample">n = 1,400</div>
+        <div class="ds-detail">Brand enthusiasts (n=259) and juice consumers (n=1,141) · October 2024 · cross-generational analysis</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Market Sizing</div>
+        <div class="ds-source">Circana</div>
+        <div class="ds-sample">£6.1bn</div>
+        <div class="ds-detail">UK fruit juice, juice drink &amp; smoothies category · 2025 value sales · long-term forecast through 2030</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Health Relevance</div>
+        <div class="ds-source">NHS Digital</div>
+        <div class="ds-sample">2023–24</div>
+        <div class="ds-detail">UTI hospital admissions by age band and gender · used to surface male health-claim opportunity</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Health Trends</div>
+        <div class="ds-source">MMR Research</div>
+        <div class="ds-sample">"What Health Means Now"</div>
+        <div class="ds-detail">UK consumer ratings for 20+ functional health claims · 10-point efficacy and awareness scale</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Internal Penetration</div>
+        <div class="ds-source">Ocean Spray</div>
+        <div class="ds-sample">52we · Oct 24</div>
+        <div class="ds-detail">Household buyer profile by age cohort across Juice &amp; Juice Drinks, Chilled, and Ambient</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Competitor Audit</div>
+        <div class="ds-source">Primary research</div>
+        <div class="ds-sample">9 brands</div>
+        <div class="ds-detail">Coca-Cola, Pepsi, Red Bull, Monster, Tropicana, Rubicon, Innocent, Naked, Private Label · pack, price, format</div>
+      </div>
+      <div class="data-source">
+        <div class="ds-label">Frameworks Applied</div>
+        <div class="ds-source">3 Models</div>
+        <div class="ds-sample">OBPPC · SWOT · Y/O Matrix</div>
+        <div class="ds-detail">Occasion-Brand-Pack-Price-Channel · SWOT analysis · Younger vs Older trade-off across five dimensions</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 64px; margin-bottom: 8px; font-family: 'Fraunces', serif; font-size: 1.6rem; font-variation-settings: 'opsz' 60, 'SOFT' 30;">Market context at a glance</h3>
+    <p style="color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 8px;">The headline figures that framed the strategic question.</p>
+    <div class="market-stats">
+      <div class="market-stat">
+        <div class="market-num">£6.1bn</div>
+        <div class="market-label">UK juice category value</div>
+        <div class="market-sub">2025 estimate · fruit juice, juice drinks &amp; smoothies</div>
+      </div>
+      <div class="market-stat">
+        <div class="market-num">+2.3%</div>
+        <div class="market-label">2025 growth</div>
+        <div class="market-sub">Easing inflation · volumes still under pressure</div>
+      </div>
+      <div class="market-stat">
+        <div class="market-num">+16.0%</div>
+        <div class="market-label">2025–30 long-term</div>
+        <div class="market-sub">Value-led · volumes stall · price drives growth</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 64px; margin-bottom: 16px; font-family: 'Fraunces', serif; font-size: 1.6rem; font-variation-settings: 'opsz' 60, 'SOFT' 30;">Penetration headroom: the strategic opportunity</h3>
+    <div class="headroom-viz">
+      <div class="headroom-label">Ocean Spray household penetration in UK 45+ households</div>
+      <div class="headroom-bar">
+        <div class="headroom-current" style="width: 9.45%;">
+          <span class="headroom-pct">9.45%</span>
+        </div>
+        <div class="headroom-empty">
+          <span class="headroom-pct headroom-pct-empty">~90.5% addressable headroom</span>
+        </div>
+      </div>
+      <div class="headroom-caption">Among 45+ UK households, current Ocean Spray household penetration sits at ~9.45%. The 90.5% headroom — concentrated in a demographic where the brand already over-indexes on enthusiasm — is the central commercial argument for prioritising 45+ over a costly play for younger consumers.</div>
+    </div>
+
+    <h3 style="margin-top: 64px; margin-bottom: 8px; font-family: 'Fraunces', serif; font-size: 1.6rem; font-variation-settings: 'opsz' 60, 'SOFT' 30;">SWOT analysis</h3>
+    <p style="color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 8px;">A structured read of where Ocean Spray sits in the EMEA juice category today.</p>
+    <div class="swot-grid">
+      <div class="swot-cell positive">
+        <div class="swot-label">Strengths</div>
+        <ul>
+          <li>Strong brand trust and heritage in health-related juice</li>
+          <li>High awareness in the cranberry category</li>
+          <li>Strong association with functional health (UTI prevention, antioxidants)</li>
+        </ul>
+      </div>
+      <div class="swot-cell negative">
+        <div class="swot-label">Weaknesses</div>
+        <ul>
+          <li>Over-reliance on Classic SKU; tart taste considered a barrier</li>
+          <li>Weak penetration in growth demographics</li>
+          <li>Brand communication skewed almost entirely female despite male-dominated purchase data on NAS, Pink, and Blends</li>
+        </ul>
+      </div>
+      <div class="swot-cell positive">
+        <div class="swot-label">Opportunities</div>
+        <ul>
+          <li>Consumer inclination toward health ingredients and NAS variants</li>
+          <li>Pack size and format innovation to address new occasions</li>
+          <li>Embracing polarising taste as a strength rather than a weakness</li>
+        </ul>
+      </div>
+      <div class="swot-cell negative">
+        <div class="swot-label">Threats</div>
+        <ul>
+          <li>Competitive brands with larger budgets and faster NPD cycles</li>
+          <li>Consumer shift toward flavoured waters and functional drinks</li>
+          <li>Long-term volume stagnation as juice category matures</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 64px; margin-bottom: 8px; font-family: 'Fraunces', serif; font-size: 1.6rem; font-variation-settings: 'opsz' 60, 'SOFT' 30;">Younger vs Older trade-off</h3>
+    <p style="color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 8px;">A five-dimension comparison built to pressure-test the "should we go younger?" instinct.</p>
+    <div class="yo-grid">
+      <div class="yo-header yo-dim">Dimension</div>
+      <div class="yo-header">Younger (16–45)</div>
+      <div class="yo-header">Older (45+)</div>
+
+      <div class="yo-dim">Health Consciousness</div>
+      <div class="yo-younger">Health trend rising but balanced</div>
+      <div class="yo-older"><span class="yo-strong">Strong preference</span> for natural, low-sugar drinks</div>
+
+      <div class="yo-dim">Age Demographics</div>
+      <div class="yo-younger">Share <span class="yo-strong">shrinking</span> as population ages</div>
+      <div class="yo-older">Median UK age over 40 today, projected over 43 by 2050</div>
+
+      <div class="yo-dim">Growth Challenges</div>
+      <div class="yo-younger"><span class="yo-strong">Very high</span> — energy drinks, CSDs, functional waters compete</div>
+      <div class="yo-older">Low — safer category space</div>
+
+      <div class="yo-dim">Brand Loyalty</div>
+      <div class="yo-younger">Lower; frequent switching</div>
+      <div class="yo-older"><span class="yo-strong">Higher</span>; steady buying habits</div>
+
+      <div class="yo-dim">Price Sensitivity</div>
+      <div class="yo-younger">High sensitivity; unstable purchase power</div>
+      <div class="yo-older">Lower sensitivity; stable purchase power</div>
+    </div>
+    <p style="margin-top: 16px; font-size: 0.88rem; color: var(--ink-faint); font-style: italic;">Conclusion: across all five dimensions, the structural case for prioritising 45+ outweighs the volume case for going younger. This matrix anchored Recommendation 01.</p>
+
+    <h3 style="margin-top: 64px; margin-bottom: 8px; font-family: 'Fraunces', serif; font-size: 1.6rem; font-variation-settings: 'opsz' 60, 'SOFT' 30;">Evidence visualised</h3>
+    <p style="color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 8px;">Four data points from the research base that drove the strategic conclusions.</p>
+
+    <div class="viz-grid">
+
+      <!-- VIZ 1: Gender purchase split -->
+      <div class="viz-card">
+        <div class="viz-eyebrow">Gender Purchase Split · Ocean Spray Internal · 52we Oct 24</div>
+        <div class="viz-title">Men dominate Ocean Spray's growth SKUs.</div>
+        <div class="viz-subtitle">% buyers by gender, by SKU</div>
+
+        <div class="viz-legend">
+          <div class="viz-legend-item"><span class="viz-legend-swatch primary"></span>Men</div>
+          <div class="viz-legend-item"><span class="viz-legend-swatch secondary"></span>Women</div>
+        </div>
+
+        <div class="viz-pair-row">
+          <div class="viz-bar-label">Classic</div>
+          <div class="viz-pair-bars">
+            <div class="viz-pair-male" style="width: 48%;">48%</div>
+            <div class="viz-pair-female" style="width: 52%;">52%</div>
+          </div>
+        </div>
+        <div class="viz-pair-row">
+          <div class="viz-bar-label">NAS</div>
+          <div class="viz-pair-bars">
+            <div class="viz-pair-male" style="width: 51%;">51%</div>
+            <div class="viz-pair-female" style="width: 49%;">49%</div>
+          </div>
+        </div>
+        <div class="viz-pair-row">
+          <div class="viz-bar-label">Pink</div>
+          <div class="viz-pair-bars">
+            <div class="viz-pair-male" style="width: 60%;">60%</div>
+            <div class="viz-pair-female" style="width: 40%;">40%</div>
+          </div>
+        </div>
+        <div class="viz-pair-row">
+          <div class="viz-bar-label">Blends</div>
+          <div class="viz-pair-bars">
+            <div class="viz-pair-male" style="width: 52%;">52%</div>
+            <div class="viz-pair-female" style="width: 48%;">48%</div>
+          </div>
+        </div>
+
+        <div class="viz-takeaway">Women lead Classic (the legacy SKU). But men dominate <strong>NAS, Pink, and Blends</strong> — exactly the SKUs the brand is investing in for growth, while comms are exclusively female-targeted. The clearest awareness–consideration gap surfaced in the project.</div>
+      </div>
+
+      <!-- VIZ 2: Generational Brand Affinity -->
+      <div class="viz-card">
+        <div class="viz-eyebrow">Brand Affinity Index · Statista CIG · Oct 24</div>
+        <div class="viz-title">Ocean Spray over-indexes with Gen X and Boomers.</div>
+        <div class="viz-subtitle">% share — brand enthusiasts vs broader industry users</div>
+
+        <div class="viz-legend">
+          <div class="viz-legend-item"><span class="viz-legend-swatch primary"></span>Brand enthusiast</div>
+          <div class="viz-legend-item"><span class="viz-legend-swatch muted"></span>Industry user</div>
+        </div>
+
+        <div class="viz-bars">
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Gen Z</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Enth.</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 42.5%;">17%</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Industry</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 62.5%;">25%</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Millennials</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Enth.</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 95%;">38%</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Industry</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 87.5%;">35%</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Gen X</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Enth.</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 82.5%;">33%</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Industry</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 75%;">30%</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Boomers</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Enth.</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 30%;">12%</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Industry</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 25%;">10%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-takeaway">Ocean Spray's enthusiast share <strong>over-indexes against industry baseline in Gen X (33% vs 30%) and Boomers (12% vs 10%)</strong>, and <strong>under-indexes in Gen Z (17% vs 25%)</strong>. The brand has a structural right to win with 45+, not a defensive position.</div>
+      </div>
+
+      <!-- VIZ 3: UTI admissions by age & gender -->
+      <div class="viz-card">
+        <div class="viz-eyebrow">Health Relevance · NHS UTI Admissions · 2023–24</div>
+        <div class="viz-title">Male UTI admissions reach near-parity with women in 60+.</div>
+        <div class="viz-subtitle">Hospital admissions per age band — share of total (%)</div>
+
+        <div class="viz-legend">
+          <div class="viz-legend-item"><span class="viz-legend-swatch primary"></span>Male</div>
+          <div class="viz-legend-item"><span class="viz-legend-swatch secondary"></span>Female</div>
+        </div>
+
+        <div class="viz-bars">
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">40–49</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Male</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 7.9%;">1.0</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Female</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill secondary" style="width: 27%;">3.4</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">50–59</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Male</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 20.6%;">2.6</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Female</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill secondary" style="width: 31.7%;">4.0</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">60–69</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Male</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 41.3%;">5.2</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Female</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill secondary" style="width: 42.9%;">5.4</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">70–79</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Male</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 80.2%;">10.1</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Female</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill secondary" style="width: 75.4%;">9.5</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">80–89</div>
+            <div class="viz-bar-stack">
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Male</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 89.7%;">11.3</div></div>
+              </div>
+              <div class="viz-bar-pair">
+                <span class="viz-bar-cat">Female</span>
+                <div class="viz-bar-track"><div class="viz-bar-fill secondary" style="width: 100%;">12.6</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-takeaway">Men account for <strong>38% of all UK UTI admissions</strong>, with male and female cases at <strong>near-parity from age 60 onwards</strong>. The cranberry health story is fully credible for an older male audience the brand has never explicitly addressed.</div>
+      </div>
+
+      <!-- VIZ 4: Pack price competitive position -->
+      <div class="viz-card">
+        <div class="viz-eyebrow">Competitive Pricing · Primary Audit · 2025</div>
+        <div class="viz-title">Ocean Spray sits at the bottom of the price index.</div>
+        <div class="viz-subtitle">Average price per 100ml across competitor set (£)</div>
+
+        <div class="viz-bars">
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Naked</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 100%;">£0.77</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Red Bull</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 75.3%;">£0.58</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Innocent</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 67.5%;">£0.52</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Tropicana</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 54.5%;">£0.42</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Private Label</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 46.8%;">£0.36</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Monster</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 42.9%;">£0.33</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Coca-Cola</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 35.1%;">£0.27</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Pepsi</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 29.9%;">£0.23</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Rubicon</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill muted" style="width: 24.7%;">£0.19</div></div>
+          </div>
+          <div class="viz-bar-row">
+            <div class="viz-bar-label">Ocean Spray</div>
+            <div class="viz-bar-track"><div class="viz-bar-fill primary" style="width: 24.7%;">£0.19</div></div>
+          </div>
+        </div>
+
+        <div class="viz-takeaway">Ocean Spray sits at the floor of the price index — tied with Rubicon at <strong>£0.19/100ml</strong>, vs a £0.40/100ml competitive average. The implication isn't to raise core pack prices, but to <strong>build smaller, premium-priced PET formats (£0.40/100ml at 330–500ml)</strong> that match the price-per-occasion logic of the on-the-go category.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KEY INSIGHTS -->
+<section>
+  <div class="container">
+    <span class="section-num">05 — Key Insights</span>
+    <h2>Five conclusions that reframed the problem.</h2>
+
+    <div class="insights">
+      <div class="insight">
+        <span class="insight-stat">01</span>
+        <h3>The "go younger" instinct is wrong for Ocean Spray.</h3>
+        <p>Under-35s are shrinking as a share of the UK population — median age projected to hit 43 by 2050. They're also high-switching, price-sensitive, and dominated by competitors with bigger budgets in adjacent categories (energy drinks, functional waters, flavoured CSDs). Winning them would require costly brand transformation with uncertain returns.</p>
+      </div>
+
+      <div class="insight">
+        <span class="insight-stat">~90.5%</span>
+        <h3>Untapped market headroom in the 45+ cohort.</h3>
+        <p>Current Ocean Spray household penetration in 45+ households sits at ~9.45%. Gen X already over-indexes among brand enthusiasts (33% vs 30% industry baseline) — meaning the brand has a structural right to win in this demographic, not just a defensive position.</p>
+      </div>
+
+      <div class="insight">
+        <span class="insight-stat">60% / 51%</span>
+        <h3>The brand has a gender blind spot.</h3>
+        <p>Communication skews female across virtually every SKU (Cranberry MS, Pink, Blends, Syrups all targeted at Female 25–55). But men dominate purchasing of NAS (51%), Pink (60%), and Blends (52%). A textbook awareness–consideration gap: the male buyer exists but the brand isn't speaking to him.</p>
+      </div>
+
+      <div class="insight">
+        <span class="insight-stat">38%</span>
+        <h3>Health relevance for men is real but uncommunicated.</h3>
+        <p>Men account for 38% of UK UTI hospital admissions, with ages 60–80 showing near-parity with women. The functional health story — cranberry, UTI prevention, antioxidants, immunity — is fully credible for an older male audience the brand has never explicitly addressed.</p>
+      </div>
+
+      <div class="insight">
+        <span class="insight-stat">2x</span>
+        <h3>Format gap = occasion gap.</h3>
+        <p>Competitors operate across 201–750ml at ~£0.40/100ml — twice Ocean Spray's price index. Ocean Spray sits mostly in larger ambient packs at ~£0.19/100ml. The brand is structurally absent from on-the-go, meal-deal, and office occasions where 330ml/500ml PET dominates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section>
+  <div class="container">
+    <span class="section-num">06 — Recommendations</span>
+    <h2>Two strategic directions, one coherent target.</h2>
+    <div class="prose">
+      <p><strong>The strategic frame:</strong> Target adults 45+ across both genders. Reframe Classic SKUs as the bold disruptor of the juice category — leaning into tartness as a proof cue for authenticity, anchored in measurable health (Vitamin C, antioxidants, low sugar). Reference model: Marmite's "Love it or hate it" challenger positioning.</p>
+    </div>
+
+    <div class="rec-block">
+      <div class="rec-label">Recommendation 01</div>
+      <h3>Build on the core</h3>
+      <ul class="rec-list">
+        <li>
+          <dt>Audience</dt>
+          <dd>Adults 45+, both genders — vs the current female-skewed targeting.</dd>
+        </li>
+        <li>
+          <dt>Product</dt>
+          <dd>Optimise the high-performing Classic pack; launch limited-edition variants (e.g. "Bold Immunity Cranberry Classic") to test taste and awareness uplift before main-SKU rollout.</dd>
+        </li>
+        <li>
+          <dt>Messaging</dt>
+          <dd>Recalibrate to lead with taste and refreshment, anchored to health. For male audiences, position antioxidants as toughness and resilience — reference Welch's Gen-X men campaign.</dd>
+        </li>
+        <li>
+          <dt>Why now</dt>
+          <dd>Top UK consumer health priorities are heart health (#1) and immunity (#3) — both credible cranberry territories. Older shoppers value familiar, proven ingredients (Vitamin C, antioxidants) over novelty.</dd>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rec-block">
+      <div class="rec-label">Recommendation 02</div>
+      <h3>Portfolio expansion for new occasions</h3>
+      <p style="color: var(--ink-soft); font-size: 0.96rem;">Applied OBPPC to identify three priority trial occasions Ocean Spray is currently absent from. Pack architecture: 500ml singles and 330ml singles plus multipacks, all rPET — recyclable, lower transport cost, transparent for flavour visibility, shelf-flexible.</p>
+
+      <div class="occ-table-wrap">
+        <table class="occ-table">
+          <thead>
+            <tr>
+              <th>Occasion</th>
+              <th>Brand / Pack</th>
+              <th>Price</th>
+              <th>Channel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Meal-deal / lunch companion</td>
+              <td>OS Pink / Blends · 330–500ml PET</td>
+              <td>£1.30–£2 · 40p/100ml</td>
+              <td>Supermarkets, pharmacies, convenience, petrol forecourts</td>
+            </tr>
+            <tr>
+              <td>On-the-go refreshment</td>
+              <td>OS Pink / Blends · 330–500ml PET</td>
+              <td>£1.30–£2 · 40p/100ml</td>
+              <td>Convenience, supermarkets</td>
+            </tr>
+            <tr>
+              <td>Office desk routine</td>
+              <td>OS Classic / Pink / Sparkling · 330ml PET</td>
+              <td>£1.30 · 40p/100ml</td>
+              <td>Office vending, convenience, supermarkets</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 56px; margin-bottom: 4px; font-family: 'Fraunces', serif; font-size: 1.6rem;">The four-pillar takeaway</h3>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Health &amp; Taste</h3>
+        <p>Leverage natural cues, embrace tartness as authenticity.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Mental Availability</h3>
+        <p>Bold, distinctive positioning that disrupts category conventions.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Physical Availability</h3>
+        <p>Diversified formats matched to occasion.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Targeting Men</h3>
+        <p>Break the "only-for-women" perception with confident, masculine-coded creative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET VALIDATION -->
+<section>
+  <div class="container">
+    <span class="section-num">07 — Market Validation</span>
+    <h2>Independent strategic analysis, convergent with internal direction.</h2>
+    <div class="prose">
+      <p>In the months following our final presentation, Ocean Spray EMEA's market activity has aligned closely with several strategic directions advocated in our recommendations.</p>
+    </div>
+
+    <div class="validation">
+      <h4>Observed Alignments</h4>
+
+      <div class="val-item">
+        <h3>Limited-edition launches</h3>
+        <p>Ocean Spray's late-2025 launches of <em>Cranberry Winter Spice</em> (a seasonal RTD juice drink) and <em>Cranberry Smoked Chilli Sauce</em> reflect the limited-edition test-and-learn strategy we recommended for tackling taste and awareness barriers before main-SKU rollout.</p>
+      </div>
+
+      <div class="val-item">
+        <h3>"Make Chicken Christmassy" — guerrilla occasion expansion</h3>
+        <p>In December 2025, Ocean Spray (with creative agency Ace of Hearts) ran a guerrilla activation in three London chicken shops on Mile End Road, with Secret Santas surprising customers with free cranberry sauce upgrades. The strategic intent — quoting the brand directly — was to <em>evolve cranberry sauce from a Christmas sidekick into a year-round condiment</em>, targeting chicken shops as a "high-frequency dining occasion where condiments shape culture." The thinking maps almost one-for-one onto our Recommendation 02: occasion expansion, bold disruptor positioning, and going to where high-traffic male-skewing consumption already happens.</p>
+      </div>
+
+      <p class="val-caveat">These alignments are convergent rather than causal. Typical CPG timelines (6–12 months for new SKU development, 4–6 months for a campaign of this production scale) mean these initiatives were already in pipeline when our project began. The value isn't attribution — it's that an independent strategic analysis, working from the same data, arrived at the same conclusions Ocean Spray's internal team was developing. That convergence validates the rigour of the methodology and the commercial relevance of the recommendations.</p>
+    </div>
+
+    <h4 style="margin-top: 56px;">Press &amp; Public Coverage</h4>
+    <div class="press-list">
+      <a href="https://lbbonline.com/news/Ocean-Spray-Chicken-Shops-Cranberry-Sauce-Christmas" class="press-item" target="_blank" rel="noopener">
+        <div class="press-source">LBBOnline · Trade Press</div>
+        <div class="press-headline">Ocean Spray Crashes Chicken Shops to Rewrite Rules of Cranberry Sauce</div>
+        <div class="press-meta">December 2025 · "Make Chicken Christmassy" guerrilla campaign coverage</div>
+      </a>
+      <a href="https://www.campaignlive.co.uk/article/ocean-spray-targets-chicken-shops-first-work-ace-hearts/1943470" class="press-item" target="_blank" rel="noopener">
+        <div class="press-source">Campaign Live · Trade Press</div>
+        <div class="press-headline">Ocean Spray targets chicken shops in first work from Ace of Hearts</div>
+        <div class="press-meta">December 2025 · creative strategy and rollout coverage</div>
+      </a>
+      <a href="https://www.linkedin.com/posts/ocean-spray-cranberries-uk-eu_make-chicken-christmassy-as-well-yep-activity-7407804233304985600-0cyf" class="press-item" target="_blank" rel="noopener">
+        <div class="press-source">Ocean Spray Cranberries (Europe) · LinkedIn</div>
+        <div class="press-headline">"Make Chicken Christmassy" — campaign launch post</div>
+        <div class="press-meta">December 2025 · brand-owned channel</div>
+      </a>
+      <a href="https://www.linkedin.com/posts/ocean-spray-cranberries-uk-eu_new-cranberry-ocean-spray-announces-two-activity-7389630343022157824-Jmu-" class="press-item" target="_blank" rel="noopener">
+        <div class="press-source">Ocean Spray Cranberries (Europe) · LinkedIn</div>
+        <div class="press-headline">Two new winter launches — Cranberry Winter Spice + Cranberry Smoked Chilli Sauce</div>
+        <div class="press-meta">November 2025 · limited-edition product announcement</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <div class="container">
+    <span class="section-num">08 — Skills Demonstrated</span>
+    <h2>Capabilities applied across this engagement.</h2>
+    <div class="skills">
+      <span class="skill-tag">Strategic problem framing</span>
+      <span class="skill-tag">Consumer &amp; market research synthesis</span>
+      <span class="skill-tag">OBPPC methodology</span>
+      <span class="skill-tag">SWOT &amp; competitive analysis</span>
+      <span class="skill-tag">Data triangulation</span>
+      <span class="skill-tag">Stakeholder management</span>
+      <span class="skill-tag">Cross-functional team leadership</span>
+      <span class="skill-tag">Executive presentation</span>
+      <span class="skill-tag">FMCG category strategy</span>
+      <span class="skill-tag">Brand &amp; communication strategy</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>Suraj Singh</p>
+    <p>MSc Innovation &amp; Technology Management · University of Bath</p>
+    <p class="signoff">suraj349singh@gmail.com</p>
+  </div>
+</footer>
+
+</body>
+</html>
